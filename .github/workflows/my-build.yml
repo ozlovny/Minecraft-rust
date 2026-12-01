@@ -1,0 +1,12 @@
+name: My Build
+on:
+  workflow_dispatch:
+
+jobs:
+  call-build:
+    uses: ./.github/workflows/game-build.yml
+    with:
+      ref: ${{ github.sha }}
+      version: "0.0.0-test"
+      trusted: false
+      developer_id: false
